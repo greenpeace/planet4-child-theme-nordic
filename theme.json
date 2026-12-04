@@ -51,6 +51,11 @@
           "color": "#000"
         },
         {
+          "name": "White",
+          "slug": "white",
+          "color": "#ffffff"
+        },
+        {
           "name": "Grey 80%",
           "slug": "grey-800",
           "color": "#45494C"
@@ -99,11 +104,6 @@
           "name": "Beige 10%",
           "slug": "beige-100",
           "color": "#F6F4EF"
-        },
-        {
-          "name": "White",
-          "slug": "white",
-          "color": "#ffffff"
         },
         {
           "name": "GP NOR Green 2",

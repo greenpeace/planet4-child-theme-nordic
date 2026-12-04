@@ -121,14 +121,19 @@ add_action( 'enqueue_block_editor_assets', 'gpn_enqueue_editor_styles' );
 
 function gpn_enqueue_editor_styles() {
 
-	wp_enqueue_style(
-		'gpn-editor-styles',
-		get_stylesheet_directory_uri() . '/assets/build/editorStyle.min.css',
-		array(),
-		THEME_VERSION . '.' . filemtime(
-			get_stylesheet_directory() . '/assets/build/editorStyle.min.css'
-		)
-	);
+    // Only load these styles in the block editor.
+    if ( ! is_admin() ) {
+        return;
+    }
+
+    $style_path = get_stylesheet_directory() . '/assets/build/editorStyle.min.css';
+
+    wp_enqueue_style(
+        'gpn-editor-styles',
+        get_stylesheet_directory_uri() . '/assets/build/editorStyle.min.css',
+        array(),
+        THEME_VERSION . '.' . filemtime( $style_path )
+    );
 }
 
 /**
@@ -149,7 +154,6 @@ function gpn_enqueue_frontend_scripts()
             'wp-blocks',
             'wp-data',
             'wp-dom',
-            'wp-editor',
             'wp-element',
             'wp-components',
         ),
