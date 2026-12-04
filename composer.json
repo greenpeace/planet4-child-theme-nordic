@@ -33,6 +33,7 @@
     }
   },
   "require": {
+    "php": ">=8.3.36",
     "composer/installers": "~1.0"
   },
   "require-dev": {
