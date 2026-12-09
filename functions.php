@@ -165,6 +165,29 @@ function gpn_enqueue_frontend_scripts()
 }
 
 /**
+ * Enqueue the deferred S2S tracking script.
+ *
+ * @return void
+ */
+add_action('wp_enqueue_scripts', 'gpn_enqueue_s2s_tracking_script');
+
+function gpn_enqueue_s2s_tracking_script()
+{
+    $script_path = get_stylesheet_directory() . '/assets/build/s2sTracking.min.js';
+
+    wp_enqueue_script(
+        'gpn-s2s-tracking',
+        get_stylesheet_directory_uri() . '/assets/build/s2sTracking.min.js',
+        array(),
+        THEME_VERSION . '.' . filemtime($script_path),
+        array(
+            'in_footer' => true,
+            'strategy'  => 'defer',
+        )
+    );
+}
+
+/**
  * Enqueue block editor scripts
  *
  * Loads the backend editor bundle for the WordPress block editor.

@@ -26,6 +26,7 @@ module.exports = (env, argv) => {
         entry: {
             index:       './assets/src/js/index.js',
             editor:      './assets/src/js/editor/editor.js',
+            s2sTracking: './assets/src/js/frontend/s2sTracking.js',
             style:       './assets/src/scss/style.scss',
             editorStyle: './assets/src/scss/editor/editor.scss',
         },
