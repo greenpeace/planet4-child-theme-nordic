@@ -73,7 +73,7 @@ window.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
 
         await copyText(pageUrl + '?utm_source=copy_link&utm_medium=share_button');
-        pushShareEvent('copy link');
+        pushShareEvent('Copy link');
 
         link.classList.add('is-copied');
         link.textContent = copiedLabel;
@@ -114,7 +114,7 @@ window.addEventListener('DOMContentLoaded', () => {
         link.rel = 'noopener noreferrer';
 
         link.addEventListener('click', () => {
-          pushShareEvent('whatsapp');
+          pushShareEvent('Whatsapp');
         });
       });
 
@@ -128,7 +128,7 @@ window.addEventListener('DOMContentLoaded', () => {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.addEventListener('click', () => {
-        pushShareEvent('linkedin');
+        pushShareEvent('Linkedin');
       });
     });
 
@@ -142,7 +142,7 @@ window.addEventListener('DOMContentLoaded', () => {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.addEventListener('click', () => {
-        pushShareEvent('facebook');
+        pushShareEvent('Facebook');
       });
     });
   }
