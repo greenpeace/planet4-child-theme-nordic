@@ -381,7 +381,7 @@ function p4no_allowed_post_type_blocks($allowed_block_types, $editor_context)
             // 'planet4-blocks/counter', //disabled as not used
             'planet4-blocks/gallery',
             'planet4-blocks/spreadsheet',
-            // 'planet4-blocks/submenu', //mt //TODO: fix frontend rendering
+            'planet4-blocks/submenu', 
             'planet4-blocks/take-action-boxout', //incl only on posts
             'planet4-blocks/timeline',
             // 'acf/p4-gpn-block-testimonial',
