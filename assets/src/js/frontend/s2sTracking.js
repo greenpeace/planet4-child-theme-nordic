@@ -1,30 +1,38 @@
-//S2S tracking as deffered script
-
+/**
+ * S2S Cross-Domain Tracking Bridge (Parent Window)
+ * Enqueued as a deferred script in WordPress to pass visitor tracking data
+ * to the Paygate donation iframe and forward payment confirmations to GTM.
+ */
 (function () {
+  // Guard against double-initialization if the script is ever included more than once
   if (window._gpParentBridgeInitialized) return;
   window._gpParentBridgeInitialized = true;
 
-  /* Change to true for console testing logs, false for live production */
-  var DEBUG = true;
+  // Set to true only during local/staging debugging; keep false in production
+  var DEBUG = false;
+  // Exact origin allowed to request tracking data via the "childReady" handshake
   var ALLOWED_CHILD_ORIGIN = 'https://greenpeace-v2.paygate2.dk';
 
+  // Helper for optional debug logging; exits immediately when DEBUG is false
   function logDebug(msg, data) {
     if (!DEBUG) return;
     var time = Math.round(performance.now()) + 'ms';
     if (data !== undefined) {
-      console.log('[GP-Debug ' + time + '] ' + msg, data);
+      //console.log('[GP-Debug ' + time + '] ' + msg, data);
     } else {
-      console.log('[GP-Debug ' + time + '] ' + msg);
+      //console.log('[GP-Debug ' + time + '] ' + msg);
     }
   }
 
   logDebug('1. Script loaded in body (readyState: ' + document.readyState + ')');
 
+  // Reads and URL-decodes a browser cookie by name
   function getCookie(name) {
     var match = document.cookie.match(new RegExp('(^|;\\s*)' + name + '=([^;]*)'));
     return match ? decodeURIComponent(match[2]) : '';
   }
 
+  // Generates a random v4 UUID fallback when no existing visitor ID is found
   function generateUUID() {
     if (window.crypto) {
       if (typeof window.crypto.randomUUID === 'function') {
@@ -50,6 +58,8 @@
     return uuid;
   }
 
+  // Resolves the visitor's anonymous ID in priority order:
+  // 1) gp_anonymous_id cookie -> 2) GTM dataLayer uuid4 -> 3) global var -> 4) new UUID
   function getAnonymousId() {
     var anonId = getCookie('gp_anonymous_id');
     if (!anonId) {
@@ -73,6 +83,7 @@
     return anonId || '';
   }
 
+  // Reads a UTM value persisted in localStorage, falling back to the current URL query string
   function getUtmParam(storageKey, urlParamName, searchParams) {
     var value = '';
     try {
@@ -86,12 +97,14 @@
     return value;
   }
 
+  // Retrieves the first-touch referrer stored by Stape/Mixpanel, or falls back to document.referrer
   function getInitialReferrer() {
     var cookieRef = getCookie('stape_mixpanel_initial_referrer');
     if (cookieRef) return cookieRef;
     return document.referrer || '';
   }
 
+  // Builds the tracking payload object sent back to the verified Paygate iframe
   function buildParentTrackingPayload() {
     var searchParams = null;
     try {
@@ -110,20 +123,23 @@
     };
   }
 
+  // Checks whether a hostname matches rootDomain exactly or is one of its subdomains
   function isAllowedDomain(hostname, rootDomain) {
     if (hostname === rootDomain) return true;
     var suffix = '.' + rootDomain;
     return hostname.slice(-suffix.length) === suffix;
   }
 
+  // Attaches a cross-origin message listener to the parent window
   function attachListener() {
-    logDebug('2. Deferred listener attached (DOMContentLoaded)');
+    logDebug('2. Listener attached to window');
 
     window.addEventListener('message', function (event) {
       if (!event) return;
       if (!event.data) return;
 
-      /* 1. Reepay / Frisbii payment confirmation listener */
+      // 1. Reepay / Frisbii payment confirmation listener
+      // Accepts messages only from Paygate or official reepay.com / frisbii.com domains
       var isReepayOrigin = false;
       if (event.origin === ALLOWED_CHILD_ORIGIN) {
         isReepayOrigin = true;
@@ -143,6 +159,7 @@
             data = JSON.parse(data);
           } catch (e) {}
         }
+        // Event code 6 indicates a completed payment; forward to GTM dataLayer
         if (data) {
           if (data.event === 6 || data.event === '6') {
             logDebug('4. Payment confirmed (event 6) from ' + event.origin + ' -> Pushing confirmPayment to dataLayer', data);
@@ -155,7 +172,8 @@
         }
       }
 
-      /* 2. Handshake with the donation iframe ("childReady") */
+      // 2. Handshake with the donation iframe ("childReady")
+      // Replies directly to event.source with "parentReady" and the tracking payload
       if (event.data === 'childReady') {
         if (event.origin !== ALLOWED_CHILD_ORIGIN) {
           logDebug('WARNING: Blocked childReady from untrusted origin: ' + event.origin);
@@ -172,9 +190,7 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', attachListener);
-  } else {
-    attachListener();
-  }
+  // Attach immediately: WordPress "defer" already runs this after HTML parsing,
+  // and window is always available without waiting for DOMContentLoaded
+  attachListener();
 })();
