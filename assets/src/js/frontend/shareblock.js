@@ -51,8 +51,9 @@ window.addEventListener('DOMContentLoaded', () => {
 
       window.dataLayer.push({
         event: "uaevent",
-        eventCategory: "Reusable Share Block",
+        eventCategory: "Social Share",
         eventAction: channel,
+        share_plugin:"Reusable Share Block"
       });
     }
 
