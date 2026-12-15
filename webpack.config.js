@@ -21,6 +21,16 @@ const mediaQueryAliases = {
 
 module.exports = (env, argv) => {
     const isProduction = argv.mode === 'production';
+    // Files to remove after build; includes all .map files only in production mode
+    const filesToRemove = [ 
+        'style.deps.json',
+        'style.asset.php',
+        'index-rtl.css',
+        'style-rtl.css',
+        'editorStyle-rtl.css',
+        ...(isProduction ? ['\\.map$'] : []),
+    ];
+
     return {
         ...defaultConfig,
         entry: {
@@ -99,13 +109,7 @@ module.exports = (env, argv) => {
                     test: [{
                         folder: 'assets/build/',
                         method: (filePath) => {
-                            return [
-                                'style.deps.json',
-                                'style.asset.php',
-                                'index-rtl.css',
-                                'style-rtl.css',
-                                'editorStyle-rtl.css',
-                            ].some(item => new RegExp(item, 'm').test(filePath));
+                            return filesToRemove.some(item => new RegExp(item, 'm').test(filePath));
                         }
                     }]
                 }
@@ -157,7 +161,7 @@ module.exports = (env, argv) => {
                 jquery: 'jquery/src/jquery'
             },
         },
-        devtool: isProduction ? 'hidden-source-map' : 'source-map',
+        devtool: isProduction ? false : 'source-map',
         stats: {
             all: true,
         },
