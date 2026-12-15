@@ -11,7 +11,10 @@
   // Set to true only during local/staging debugging; keep false in production
   var DEBUG = false;
   // Exact origin allowed to request tracking data via the "childReady" handshake
-  var ALLOWED_CHILD_ORIGIN = 'https://greenpeace-v2.paygate2.dk';
+  var ALLOWED_CHILD_ORIGINS = [
+    'https://greenpeace-v2.paygate2.dk',
+    'https://greenpeace-v2-test.paygate2.dk'
+  ];
 
   // Helper for optional debug logging; exits immediately when DEBUG is false
   function logDebug(msg, data) {
@@ -130,6 +133,11 @@
     return hostname.slice(-suffix.length) === suffix;
   }
 
+  // Helper to verify whether an event origin is in our approved Paygate list
+  function isAllowedChildOrigin(origin) {
+    return ALLOWED_CHILD_ORIGINS.indexOf(origin) !== -1;
+  }
+
   // Attaches a cross-origin message listener to the parent window
   function attachListener() {
     logDebug('2. Listener attached to window');
@@ -141,7 +149,7 @@
       // 1. Reepay / Frisbii payment confirmation listener
       // Accepts messages only from Paygate or official reepay.com / frisbii.com domains
       var isReepayOrigin = false;
-      if (event.origin === ALLOWED_CHILD_ORIGIN) {
+      if (isAllowedChildOrigin(event.origin)) {
         isReepayOrigin = true;
       } else {
         try {
@@ -175,7 +183,7 @@
       // 2. Handshake with the donation iframe ("childReady")
       // Replies directly to event.source with "parentReady" and the tracking payload
       if (event.data === 'childReady') {
-        if (event.origin !== ALLOWED_CHILD_ORIGIN) {
+        if (!isAllowedChildOrigin(event.origin)) {
           logDebug('WARNING: Blocked childReady from untrusted origin: ' + event.origin);
           return;
         }
