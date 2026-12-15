@@ -82,6 +82,10 @@
     transition: transform .5s ease;
   }
 
+  a.boxout-heading[data-ga-category="Take Action Boxout"] {
+    font-family: var(--font-family-gp-sans)!important;
+  }
+
   a.cover-card-overlay[data-ga-category="Take Action Boxout"] {
     font-weight: var(--cover-card-heading--font-weight);
   }
