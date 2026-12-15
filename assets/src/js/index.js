@@ -14,7 +14,6 @@ import './frontend/externaltools';
 import './frontend/gravityforms';
 import './frontend/iraiser';
 import './frontend/leadsplugin';
-import './frontend/menu';
 import './frontend/nosearch';
 import './frontend/shareblock';
 import './frontend/templates';
