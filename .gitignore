@@ -4,3 +4,5 @@
 assets/.DS_Store
 
 .DS_Store
+
+assets/build/*.map
