@@ -87,7 +87,7 @@
   }
 
   a.cover-card-overlay[data-ga-category="Take Action Boxout"] {
-    font-weight: var(--cover-card-heading--font-weight);
+    font-family: var(--font-family-gp-sans)!important;
   }
 
   a.btn-action.cover-card-btn[data-ga-category="Take Action Boxout"] {
