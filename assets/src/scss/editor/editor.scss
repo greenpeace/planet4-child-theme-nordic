@@ -60,3 +60,16 @@ a.search-result-item-headline,
 div.boxout-content > div.block-editor-rich-text__editable.boxout-heading[data-ga-category="Take Action Boxout"] {
   font-family: var(--font-family-gp-sans)!important;
 }
+
+//Fixes the MT editoroverrides for the LP editor preview
+// Counter numbers and consent text
+ .block-editor-block-list__layout.is-root-container :not(.acf-block-preview) p {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.acf-block-preview .leads-form {
+  width: auto;
+}

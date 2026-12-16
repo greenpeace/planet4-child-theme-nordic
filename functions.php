@@ -9,13 +9,13 @@
  * @package    Planet4_Child_Theme_Nordic
  * @author     Greenpeace Nordic, Svilena Koleva <svilena.koleva@greenpeace.org>
  * @license    MIT, https://opensource.org/licenses/MIT
- * @version    1.47.16
+ * @version    1.47.17
  * @link       https://github.com/greenpeace/planet4-child-theme-nordic
  * @since      7.4
  * @textdomain planet4-child-theme-nordic
  */
 
-define('THEME_VERSION', '1.47.16');
+define('THEME_VERSION', '1.47.17');
 
 // Modify the CSP page header
 require_once 'includes/csp-headers.php';
